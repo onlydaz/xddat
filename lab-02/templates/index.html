@@ -329,7 +329,23 @@
                 const mode = $('#caesarMode').val();
                 const key = $('#caesarKey').val();
                 const text = $('#caesarText').val();
-                $.ajax({url:'/api/caesar', method:'POST', contentType:'application/json', data:JSON.stringify({action:mode, key:key, text:text})})
+
+                // Frontend validation: key must be integer
+                if (!key || key.toString().trim() === ''){
+                    showError('#caesarError', 'Key Caesar phải là số nguyên');
+                    return;
+                }
+                if (!/^\d+$/.test(key.toString().trim())){
+                    showError('#caesarError', 'Key Caesar phải là số nguyên');
+                    return;
+                }
+                const keyInt = parseInt(key, 10);
+                if (!(1 <= keyInt && keyInt <= 25)){
+                    showError('#caesarError', 'Khóa Caesar phải nằm trong khoảng từ 1 đến 25.');
+                    return;
+                }
+
+                $.ajax({url:'/api/caesar', method:'POST', contentType:'application/json', data:JSON.stringify({action:mode, key:keyInt, text:text})})
                     .done(r=>$('#caesarResult').val(r.result))
                     .fail(e=>showError('#caesarError', e.responseJSON?.error || 'Lỗi'));
             });

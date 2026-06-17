@@ -205,12 +205,24 @@ def api_caesar():
     key = data.get('key', '')
     if action not in ('encrypt', 'decrypt'):
         return jsonify({'error': 'Invalid action'}), 400
+    # Backend validation: key must be integer
+    if key is None or str(key).strip() == '':
+        return jsonify({'error': 'Key Caesar phải là số nguyên'}), 400
+    try:
+        key_int = int(str(key).strip())
+    except ValueError:
+        return jsonify({'error': 'Key Caesar phải là số nguyên'}), 400
+
+    # enforce same range as template routes
+    if not (1 <= key_int <= 25):
+        return jsonify({'error': 'Khóa Caesar phải nằm trong khoảng từ 1 đến 25.'}), 400
+
     try:
         caesar = CaesarCipher()
         if action == 'encrypt':
-            res = caesar.encrypt_text(text, int(key))
+            res = caesar.encrypt_text(text, key_int)
         else:
-            res = caesar.decrypt_text(text, int(key))
+            res = caesar.decrypt_text(text, key_int)
         return jsonify({'result': res})
     except Exception as e:
         return jsonify({'error': str(e)}), 400
