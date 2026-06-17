@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rail Fence Cipher - Modern UI</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #f72585;
+            --success: #4cc9f0;
+            --background: #f8fafc;
+            --text-main: #1e293b;
+        }
+
+        body {
+            background-color: var(--background);
+            font-family: 'Inter', sans-serif;
+            color: var(--text-main);
+        }
+
+        .header-section {
+            background: linear-gradient(135deg, var(--primary), #b5179e);
+            color: white;
+            padding: 40px 0;
+            margin-bottom: 30px;
+            border-radius: 0 0 30px 30px;
+            box-shadow: 0 10px 25px rgba(247, 37, 133, 0.15);
+        }
+
+        .cipher-card {
+            border: none;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: transform 0.2s;
+            height: 100%;
+        }
+
+        .cipher-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-title {
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            border: none;
+            font-weight: 600;
+            padding: 10px 20px;
+            border-radius: 10px;
+        }
+
+        .btn-success {
+            background-color: var(--success);
+            border: none;
+            font-weight: 600;
+            padding: 10px 20px;
+            border-radius: 10px;
+        }
+
+        .btn-secondary {
+            border-radius: 10px;
+        }
+
+        .form-control {
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+            padding: 12px;
+        }
+
+        .result-box {
+            background-color: #f1f5f9;
+            border-left: 4px solid var(--primary);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            white-space: pre-wrap;
+            word-break: break-all;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        .result-box.decrypt {
+            border-left-color: var(--success);
+        }
+
+        .btn-back {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            color: white;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            backdrop-filter: blur(5px);
+        }
+
+        .btn-back:hover {
+            background: rgba(255, 255, 255, 0.3);
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header-section text-center position-relative">
+        <a href="/" class="btn btn-secondary btn-back">
+            <i class="bi bi-arrow-left"></i> Trang chủ
+        </a>
+        <h1 class="font-weight-bold">RAIL FENCE CIPHER</h1>
+        <p class="opacity-75">Đỗ Đặng Lâm Vương - 2380602604</p>
+    </div>
+
+    <div class="container mb-5">
+
+        {% if error %}
+        <div class="alert alert-danger shadow-sm border-0 mb-4" style="border-radius: 12px;">
+            <i class="bi bi-exclamation-triangle-fill mr-2"></i> {{ error }}
+        </div>
+        {% endif %}
+
+        <div class="row">
+            <!-- Encryption Column -->
+            <div class="col-md-6 mb-4">
+                <div class="card cipher-card">
+                    <div class="card-body">
+                        <h5 class="card-title mb-4">
+                            <i class="bi bi-lock-fill"></i> MÃ HÓA
+                        </h5>
+                        <form method="POST" action="/railfence/encrypt">
+                            <div class="form-group">
+                                <label class="small font-weight-bold">Văn bản gốc (Plain Text)</label>
+                                <textarea class="form-control" name="inputPlainText" rows="4"
+                                    placeholder="Nhập nội dung cần mã hóa..." required
+                                    autofocus>{{ text if text and not decrypted_text else '' }}</textarea>
+                            </div>
+                            <div class="form-group">
+                                <label class="small font-weight-bold">Số đường ray (Rails Key - ≥ 2)</label>
+                                <input type="text" class="form-control" name="inputKeyPlain" placeholder="Ví dụ: 3"
+                                    value="{{ key if key and not decrypted_text else '' }}" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-block text-white">
+                                <i class="bi bi-shield-lock"></i> Thực hiện Mã hóa
+                            </button>
+                        </form>
+
+                        {% if encrypted_text %}
+                        <div class="result-box mt-4">
+                            <div class="small text-muted mb-1">KẾT QUẢ MÃ HÓA:</div>
+                            <code id="enc-result">{{ encrypted_text }}</code>
+                            <button class="btn btn-sm btn-link p-0 float-right" onclick="copyResult('enc-result')">
+                                <i class="bi bi-copy"></i> Sao chép
+                            </button>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Decryption Column -->
+            <div class="col-md-6 mb-4">
+                <div class="card cipher-card">
+                    <div class="card-body">
+                        <h5 class="card-title mb-4 text-primary" style="color: var(--success)">
+                            <i class="bi bi-unlock-fill"></i> GIẢI MÃ
+                        </h5>
+                        <form method="POST" action="/railfence/decrypt">
+                            <div class="form-group">
+                                <label class="small font-weight-bold">Văn bản mã (Cipher Text)</label>
+                                <textarea class="form-control" name="inputCipherText" rows="4"
+                                    placeholder="Nhập nội dung cần giải mã..."
+                                    required>{{ text if decrypted_text else '' }}</textarea>
+                            </div>
+                            <div class="form-group">
+                                <label class="small font-weight-bold">Số đường ray (Rails Key - ≥ 2)</label>
+                                <input type="text" class="form-control" name="inputKeyCipher" placeholder="Ví dụ: 3"
+                                    value="{{ key if decrypted_text else '' }}" required>
+                            </div>
+                            <button type="submit" class="btn btn-success btn-block text-white">
+                                <i class="bi bi-shield-check"></i> Thực hiện Giải mã
+                            </button>
+                        </form>
+
+                        {% if decrypted_text %}
+                        <div class="result-box decrypt mt-4">
+                            <div class="small text-muted mb-1" style="color: var(--success)">KẾT QUẢ GIẢI MÃ:</div>
+                            <code>{{ decrypted_text }}</code>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function copyResult(id) {
+            const text = document.getElementById(id).innerText;
+            const el = document.createElement('textarea');
+            el.value = text;
+            document.body.appendChild(el);
+            el.select();
+            document.execCommand('copy');
+            document.body.removeChild(el);
+            alert('Đã sao chép vào bộ nhớ tạm!');
+        }
+    </script>
+</body>
+
+</html>

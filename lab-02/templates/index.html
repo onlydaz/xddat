@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bảo mật thông tin nâng cao - Cipher Lab</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #4361ee;
+            --background: #f8fafc;
+        }
+
+        body {
+            background-color: var(--background);
+            font-family: 'Inter', sans-serif;
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, #4361ee, #3a0ca3);
+            color: white;
+            padding: 60px 0;
+            border-bottom-left-radius: 50px;
+            border-bottom-right-radius: 50px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            max-width: 200px;
+            background: white;
+            padding: 10px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .cipher-btn-card {
+            border: none;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            text-align: center;
+            padding: 30px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-decoration: none !important;
+            color: #1e293b;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .cipher-btn-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            background: white;
+        }
+
+        .icon-box {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .cipher-title {
+            font-weight: 700;
+            font-size: 1.25rem;
+            margin-bottom: 5px;
+        }
+
+        .cipher-desc {
+            font-size: 0.9rem;
+            color: #64748b;
+        }
+
+        .card-caesar {
+            border-bottom: 5px solid #4361ee;
+        }
+
+        .card-playfair {
+            border-bottom: 5px solid #3a86ff;
+        }
+
+        .card-railfence {
+            border-bottom: 5px solid #f72585;
+        }
+
+        .card-vigenere {
+            border-bottom: 5px solid #7209b7;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="hero-section text-center">
+        <div class="container">
+            <img src="https://file1.hutech.edu.vn/file/editor/homepage/stories/hinh34/logo%20CMYK-01.png" alt="HUTECH"
+                class="logo">
+            <h1 class="font-weight-bold">BẢO MẬT THÔNG TIN NÂNG CAO</h1>
+            <h4 class="opacity-75 mt-2">Đỗ Đặng Lâm Vương - 2380602604</h4>
+        </div>
+    </div>
+
+        <div class="container mb-5">
+                <div class="row">
+                        <div class="col-md-3 col-sm-6 mb-4">
+                                <button class="card cipher-btn-card card-caesar" data-toggle="modal" data-target="#modalCaesar">
+                                        <div class="icon-box"><i class="bi bi-alphabet"></i></div>
+                                        <div class="cipher-title">Caesar</div>
+                                        <div class="cipher-desc">Mã hóa dịch chuyển</div>
+                                </button>
+                        </div>
+                        <div class="col-md-3 col-sm-6 mb-4">
+                                <button class="card cipher-btn-card card-playfair" data-toggle="modal" data-target="#modalPlayfair">
+                                        <div class="icon-box"><i class="bi bi-grid-3x3"></i></div>
+                                        <div class="cipher-title">Playfair</div>
+                                        <div class="cipher-desc">Mã hóa đa chữ</div>
+                                </button>
+                        </div>
+                        <div class="col-md-3 col-sm-6 mb-4">
+                                <button class="card cipher-btn-card card-railfence" data-toggle="modal" data-target="#modalRailfence">
+                                        <div class="icon-box"><i class="bi bi-reception-4"></i></div>
+                                        <div class="cipher-title">Rail Fence</div>
+                                        <div class="cipher-desc">Mã hóa đường ray</div>
+                                </button>
+                        </div>
+                        <div class="col-md-3 col-sm-6 mb-4">
+                                <button class="card cipher-btn-card card-vigenere" data-toggle="modal" data-target="#modalVigenere">
+                                        <div class="icon-box"><i class="bi bi-layers-half"></i></div>
+                                        <div class="cipher-title">Vigenère</div>
+                                        <div class="cipher-desc">Mã hóa đa bảng biểu</div>
+                                </button>
+                        </div>
+                </div>
+
+                <!-- Steganography Section -->
+                <div class="row mt-5">
+                        <div class="col-md-12">
+                                <div class="card p-4">
+                                        <h4>Steganography</h4>
+                                        <p>Ẩn tin vào ảnh hoặc giải mã ảnh đã ẩn tin.</p>
+                                        <div class="form-row align-items-end">
+                                                <div class="col-md-4 mb-2">
+                                                        <label>Chọn ảnh</label>
+                                                        <input type="file" id="stegImage" accept="image/png, image/jpeg" class="form-control" />
+                                                </div>
+                                                <div class="col-md-5 mb-2">
+                                                        <label>Nội dung cần giấu</label>
+                                                        <input type="text" id="stegMessage" class="form-control" placeholder="Nội dung..." />
+                                                </div>
+                                                <div class="col-md-3 mb-2">
+                                                        <button id="btnHide" class="btn btn-primary btn-block">Ẩn Tin</button>
+                                                        <button id="btnDecode" class="btn btn-outline-secondary btn-block mt-2">Giải Mã</button>
+                                                </div>
+                                        </div>
+                                        <div class="mt-3" id="stegResult"></div>
+                                </div>
+                        </div>
+                </div>
+        </div>
+
+        <!-- Modals -->
+        <!-- Caesar Modal -->
+        <div class="modal fade" id="modalCaesar" tabindex="-1" role="dialog">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Caesar Cipher</h5>
+                        <button type="button" class="close" data-dismiss="modal">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <p><strong>Họ và tên:</strong> Đỗ Đặng Lâm Vương</p>
+                        <p><strong>MSSV:</strong> 2380602604</p>
+                        <div class="form-group">
+                            <label>Chế độ</label>
+                            <select id="caesarMode" class="form-control"><option value="encrypt">Mã hóa</option><option value="decrypt">Giải mã</option></select>
+                        </div>
+                        <div class="form-group">
+                            <label>Key (số nguyên)</label>
+                            <input id="caesarKey" class="form-control" />
+                        </div>
+                        <div class="form-group">
+                            <label>Nội dung</label>
+                            <textarea id="caesarText" class="form-control"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Kết quả</label>
+                            <textarea id="caesarResult" class="form-control" readonly></textarea>
+                        </div>
+                        <div class="alert alert-danger d-none" id="caesarError"></div>
+                    </div>
+                    <div class="modal-footer">
+                        <button id="caesarRun" class="btn btn-primary">Thực hiện</button>
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Đóng</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Vigenere Modal -->
+        <div class="modal fade" id="modalVigenere" tabindex="-1" role="dialog">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Vigenere Cipher</h5>
+                        <button type="button" class="close" data-dismiss="modal">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <p><strong>Họ và tên:</strong> Đỗ Đặng Lâm Vương</p>
+                        <p><strong>MSSV:</strong> 2380602604</p>
+                        <div class="form-group">
+                            <label>Chế độ</label>
+                            <select id="vigenereMode" class="form-control"><option value="encrypt">Mã hóa</option><option value="decrypt">Giải mã</option></select>
+                        </div>
+                        <div class="form-group">
+                            <label>Key (chỉ chữ cái)</label>
+                            <input id="vigenereKey" class="form-control" />
+                        </div>
+                        <div class="form-group">
+                            <label>Nội dung</label>
+                            <textarea id="vigenereText" class="form-control"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Kết quả</label>
+                            <textarea id="vigenereResult" class="form-control" readonly></textarea>
+                        </div>
+                        <div class="alert alert-danger d-none" id="vigenereError"></div>
+                    </div>
+                    <div class="modal-footer">
+                        <button id="vigenereRun" class="btn btn-primary">Thực hiện</button>
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Đóng</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Playfair Modal -->
+        <div class="modal fade" id="modalPlayfair" tabindex="-1" role="dialog">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Playfair Cipher</h5>
+                        <button type="button" class="close" data-dismiss="modal">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <p><strong>Họ và tên:</strong> Đỗ Đặng Lâm Vương</p>
+                        <p><strong>MSSV:</strong> 2380602604</p>
+                        <div class="form-group">
+                            <label>Chế độ</label>
+                            <select id="playfairMode" class="form-control"><option value="encrypt">Mã hóa</option><option value="decrypt">Giải mã</option></select>
+                        </div>
+                        <div class="form-group">
+                            <label>Key (chỉ chữ cái)</label>
+                            <input id="playfairKey" class="form-control" />
+                        </div>
+                        <div class="form-group">
+                            <label>Nội dung</label>
+                            <textarea id="playfairText" class="form-control"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Kết quả</label>
+                            <textarea id="playfairResult" class="form-control" readonly></textarea>
+                        </div>
+                        <div class="alert alert-danger d-none" id="playfairError"></div>
+                    </div>
+                    <div class="modal-footer">
+                        <button id="playfairRun" class="btn btn-primary">Thực hiện</button>
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Đóng</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Railfence Modal -->
+        <div class="modal fade" id="modalRailfence" tabindex="-1" role="dialog">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Rail Fence Cipher</h5>
+                        <button type="button" class="close" data-dismiss="modal">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <p><strong>Họ và tên:</strong> Đỗ Đặng Lâm Vương</p>
+                        <p><strong>MSSV:</strong> 2380602604</p>
+                        <div class="form-group">
+                            <label>Chế độ</label>
+                            <select id="railMode" class="form-control"><option value="encrypt">Mã hóa</option><option value="decrypt">Giải mã</option></select>
+                        </div>
+                        <div class="form-group">
+                            <label>Key (số nguyên >= 2)</label>
+                            <input id="railKey" class="form-control" />
+                        </div>
+                        <div class="form-group">
+                            <label>Nội dung</label>
+                            <textarea id="railText" class="form-control"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Kết quả</label>
+                            <textarea id="railResult" class="form-control" readonly></textarea>
+                        </div>
+                        <div class="alert alert-danger d-none" id="railError"></div>
+                    </div>
+                    <div class="modal-footer">
+                        <button id="railRun" class="btn btn-primary">Thực hiện</button>
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Đóng</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scripts -->
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+        <script>
+            function showError(id, msg){
+                const el = $(id);
+                el.text(msg).removeClass('d-none');
+            }
+            function hideError(id){ $(id).addClass('d-none').text(''); }
+
+            $('#caesarRun').click(function(){
+                hideError('#caesarError');
+                const mode = $('#caesarMode').val();
+                const key = $('#caesarKey').val();
+                const text = $('#caesarText').val();
+                $.ajax({url:'/api/caesar', method:'POST', contentType:'application/json', data:JSON.stringify({action:mode, key:key, text:text})})
+                    .done(r=>$('#caesarResult').val(r.result))
+                    .fail(e=>showError('#caesarError', e.responseJSON?.error || 'Lỗi'));
+            });
+
+            $('#vigenereRun').click(function(){
+                hideError('#vigenereError');
+                const mode = $('#vigenereMode').val();
+                const key = $('#vigenereKey').val();
+                const text = $('#vigenereText').val();
+                $.ajax({url:'/api/vigenere', method:'POST', contentType:'application/json', data:JSON.stringify({action:mode, key:key, text:text})})
+                    .done(r=>$('#vigenereResult').val(r.result))
+                    .fail(e=>showError('#vigenereError', e.responseJSON?.error || 'Lỗi'));
+            });
+
+            $('#playfairRun').click(function(){
+                hideError('#playfairError');
+                const mode = $('#playfairMode').val();
+                const key = $('#playfairKey').val();
+                const text = $('#playfairText').val();
+                $.ajax({url:'/api/playfair', method:'POST', contentType:'application/json', data:JSON.stringify({action:mode, key:key, text:text})})
+                    .done(r=>$('#playfairResult').val(r.result))
+                    .fail(e=>showError('#playfairError', e.responseJSON?.error || 'Lỗi'));
+            });
+
+            $('#railRun').click(function(){
+                hideError('#railError');
+                const mode = $('#railMode').val();
+                const key = $('#railKey').val();
+                const text = $('#railText').val();
+                $.ajax({url:'/api/railfence', method:'POST', contentType:'application/json', data:JSON.stringify({action:mode, key:key, text:text})})
+                    .done(r=>$('#railResult').val(r.result))
+                    .fail(e=>showError('#railError', e.responseJSON?.error || 'Lỗi'));
+            });
+
+            // Steganography handlers
+            $('#btnHide').click(function(){
+                const file = $('#stegImage')[0].files[0];
+                const message = $('#stegMessage').val();
+                $('#stegResult').text('');
+                if(!file){ $('#stegResult').text('Vui lòng chọn ảnh.'); return; }
+                if(!message){ $('#stegResult').text('Nội dung không được để trống.'); return; }
+                const fd = new FormData(); fd.append('image', file); fd.append('message', message);
+                $.ajax({url:'/steg/encode', method:'POST', data:fd, processData:false, contentType:false})
+                    .done(r=>{ $('#stegResult').html(`<a href="${r.output}" download class="btn btn-success">Tải ảnh đã ẩn tin</a>`); })
+                    .fail(e=>{ $('#stegResult').text(e.responseJSON?.error || 'Lỗi khi ẩn tin'); });
+            });
+
+            $('#btnDecode').click(function(){
+                const file = $('#stegImage')[0].files[0];
+                $('#stegResult').text('');
+                if(!file){ $('#stegResult').text('Vui lòng chọn ảnh chứa tin.'); return; }
+                const fd = new FormData(); fd.append('image', file);
+                $.ajax({url:'/steg/decode', method:'POST', data:fd, processData:false, contentType:false})
+                    .done(r=>{ $('#stegResult').text('Nội dung: ' + r.message); })
+                    .fail(e=>{ $('#stegResult').text(e.responseJSON?.error || 'Lỗi khi giải mã'); });
+            });
+        </script>
+
+</body>
+
+</html>
