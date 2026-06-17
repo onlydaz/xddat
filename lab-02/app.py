@@ -253,6 +253,19 @@ def api_playfair():
     key = data.get('key', '')
     try:
         p = PlayFairCipher()
+        # backend validation: key must be valid and shorter than plaintext (letters only)
+        # prepare cleaned versions
+        if key is None or str(key).strip() == '':
+            return jsonify({'error': 'Key không được rỗng'}), 400
+        key_alpha = ''.join(c for c in str(key) if c.isalpha())
+        plain_alpha = ''.join(c for c in str(text) if c.isalpha())
+        if key_alpha == '':
+            return jsonify({'error': 'Key chỉ được chứa chữ cái A-Z hoặc a-z'}), 400
+        if plain_alpha == '':
+            return jsonify({'error': 'Plain text không hợp lệ'}), 400
+        if len(key_alpha) >= len(plain_alpha):
+            return jsonify({'error': 'Độ dài key phải nhỏ hơn độ dài plaintext.'}), 400
+
         matrix = p.create_playfair_matrix(key)
         if action == 'encrypt':
             res = p.playfair_encrypt(text, matrix)

@@ -106,64 +106,80 @@
             <h4 class="opacity-75 mt-2">Đỗ Đặng Lâm Vương - 2380602604</h4>
         </div>
     </div>
+    <style>
+        .section-card{ border-radius:12px; padding:24px; margin:24px 0; box-shadow:0 6px 18px rgba(0,0,0,0.06); }
+        .section-title{ font-size:1.6rem; font-weight:700; text-transform:uppercase; }
+        .crypto-section{ background:linear-gradient(90deg,#f8fafc,#eef2ff); border:1px solid #e6eefc }
+        .steg-section{ background:linear-gradient(90deg,#fff7ed,#fff1f0); border:1px solid #ffe9d6 }
+        .cipher-grid .card{ cursor:pointer }
+    </style>
 
-        <div class="container mb-5">
-                <div class="row">
-                        <div class="col-md-3 col-sm-6 mb-4">
-                                <button class="card cipher-btn-card card-caesar" data-toggle="modal" data-target="#modalCaesar">
-                                        <div class="icon-box"><i class="bi bi-alphabet"></i></div>
-                                        <div class="cipher-title">Caesar</div>
-                                        <div class="cipher-desc">Mã hóa dịch chuyển</div>
-                                </button>
-                        </div>
-                        <div class="col-md-3 col-sm-6 mb-4">
-                                <button class="card cipher-btn-card card-playfair" data-toggle="modal" data-target="#modalPlayfair">
-                                        <div class="icon-box"><i class="bi bi-grid-3x3"></i></div>
-                                        <div class="cipher-title">Playfair</div>
-                                        <div class="cipher-desc">Mã hóa đa chữ</div>
-                                </button>
-                        </div>
-                        <div class="col-md-3 col-sm-6 mb-4">
-                                <button class="card cipher-btn-card card-railfence" data-toggle="modal" data-target="#modalRailfence">
-                                        <div class="icon-box"><i class="bi bi-reception-4"></i></div>
-                                        <div class="cipher-title">Rail Fence</div>
-                                        <div class="cipher-desc">Mã hóa đường ray</div>
-                                </button>
-                        </div>
-                        <div class="col-md-3 col-sm-6 mb-4">
-                                <button class="card cipher-btn-card card-vigenere" data-toggle="modal" data-target="#modalVigenere">
-                                        <div class="icon-box"><i class="bi bi-layers-half"></i></div>
-                                        <div class="cipher-title">Vigenère</div>
-                                        <div class="cipher-desc">Mã hóa đa bảng biểu</div>
-                                </button>
-                        </div>
+    <div class="container">
+        <!-- PHẦN 1: Cryptography -->
+        <div class="section-card crypto-section">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <div class="section-title">MỤC 1: CRYPTOGRAPHY</div>
+                    <p class="mt-2">Bao gồm các thuật toán mã hóa: Caesar, Vigenere, Playfair và Rail Fence. Nhấn vào từng thuật toán để mở popup thao tác.</p>
                 </div>
+            </div>
 
-                <!-- Steganography Section -->
-                <div class="row mt-5">
-                        <div class="col-md-12">
-                                <div class="card p-4">
-                                        <h4>Steganography</h4>
-                                        <p>Ẩn tin vào ảnh hoặc giải mã ảnh đã ẩn tin.</p>
-                                        <div class="form-row align-items-end">
-                                                <div class="col-md-4 mb-2">
-                                                        <label>Chọn ảnh</label>
-                                                        <input type="file" id="stegImage" accept="image/png, image/jpeg" class="form-control" />
-                                                </div>
-                                                <div class="col-md-5 mb-2">
-                                                        <label>Nội dung cần giấu</label>
-                                                        <input type="text" id="stegMessage" class="form-control" placeholder="Nội dung..." />
-                                                </div>
-                                                <div class="col-md-3 mb-2">
-                                                        <button id="btnHide" class="btn btn-primary btn-block">Ẩn Tin</button>
-                                                        <button id="btnDecode" class="btn btn-outline-secondary btn-block mt-2">Giải Mã</button>
-                                                </div>
-                                        </div>
-                                        <div class="mt-3" id="stegResult"></div>
-                                </div>
-                        </div>
+            <div class="row cipher-grid mt-3">
+                <div class="col-md-3 col-sm-6 mb-3">
+                    <div class="card cipher-btn-card card-caesar" data-toggle="modal" data-target="#modalCaesar">
+                        <div class="icon-box"><i class="bi bi-alphabet"></i></div>
+                        <div class="cipher-title">Caesar Cipher</div>
+                    </div>
                 </div>
+                <div class="col-md-3 col-sm-6 mb-3">
+                    <div class="card cipher-btn-card card-vigenere" data-toggle="modal" data-target="#modalVigenere">
+                        <div class="icon-box"><i class="bi bi-layers-half"></i></div>
+                        <div class="cipher-title">Vigenere Cipher</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6 mb-3">
+                    <div class="card cipher-btn-card card-playfair" data-toggle="modal" data-target="#modalPlayfair">
+                        <div class="icon-box"><i class="bi bi-grid-3x3"></i></div>
+                        <div class="cipher-title">Playfair Cipher</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6 mb-3">
+                    <div class="card cipher-btn-card card-railfence" data-toggle="modal" data-target="#modalRailfence">
+                        <div class="icon-box"><i class="bi bi-reception-4"></i></div>
+                        <div class="cipher-title">Rail Fence Cipher</div>
+                    </div>
+                </div>
+            </div>
         </div>
+
+        <!-- PHẦN 2: Steganography -->
+        <div class="section-card steg-section">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <div class="section-title">MỤC 2: STEGANOGRAPHY</div>
+                    <p class="mt-2">Ẩn và giải mã thông điệp trong ảnh (PNG/JPEG). Chọn ảnh, nhập nội dung và bấm Ẩn Tin hoặc chọn ảnh và bấm Giải Mã.</p>
+                </div>
+            </div>
+
+            <div class="row mt-3">
+                <div class="col-md-4 mb-2">
+                    <label>Chọn ảnh</label>
+                    <input type="file" id="stegImage" accept="image/png, image/jpeg" class="form-control" />
+                </div>
+                <div class="col-md-5 mb-2">
+                    <label>Nội dung cần giấu</label>
+                    <input type="text" id="stegMessage" class="form-control" placeholder="Nội dung..." />
+                </div>
+                <div class="col-md-3 mb-2">
+                    <button id="btnHide" class="btn btn-primary btn-block">Ẩn Tin</button>
+                    <button id="btnDecode" class="btn btn-outline-secondary btn-block mt-2">Giải Mã</button>
+                </div>
+            </div>
+            <div class="row mt-3">
+                <div class="col-12" id="stegResult"></div>
+            </div>
+        </div>
+    </div>
 
         <!-- Modals -->
         <!-- Caesar Modal -->
@@ -363,8 +379,16 @@
             $('#playfairRun').click(function(){
                 hideError('#playfairError');
                 const mode = $('#playfairMode').val();
-                const key = $('#playfairKey').val();
-                const text = $('#playfairText').val();
+                const key = $('#playfairKey').val() || '';
+                const text = $('#playfairText').val() || '';
+
+                // Frontend validation: key must contain letters, not empty, and shorter than plaintext letters length
+                const keyAlpha = (key.match(/[A-Za-z]/g) || []).join('');
+                const textAlpha = (text.match(/[A-Za-z]/g) || []).join('');
+                if (keyAlpha.length === 0){ showError('#playfairError', 'Key chỉ được chứa chữ cái A-Z hoặc a-z'); return; }
+                if (textAlpha.length === 0){ showError('#playfairError', 'Plain text không hợp lệ'); return; }
+                if (keyAlpha.length >= textAlpha.length){ showError('#playfairError', 'Độ dài key phải nhỏ hơn độ dài plaintext.'); return; }
+
                 $.ajax({url:'/api/playfair', method:'POST', contentType:'application/json', data:JSON.stringify({action:mode, key:key, text:text})})
                     .done(r=>$('#playfairResult').val(r.result))
                     .fail(e=>showError('#playfairError', e.responseJSON?.error || 'Lỗi'));
